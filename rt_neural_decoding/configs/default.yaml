@@ -1,0 +1,36 @@
+data:
+  raw_dir: data/raw
+  dandi:
+    dandiset_id: "000130"
+    asset_path: "sub-Han/session-1/sub-Han_ses-1_ecephys.nwb"
+    version: "draft"
+  nwb_paths: []
+  use_synthetic_if_missing: true
+
+preprocessing:
+  bin_ms: 20
+  history_bins: 5
+  zscore: true
+
+split:
+  train_fraction: 0.8
+  session_split: true
+
+models:
+  baseline: ridge
+  ridge_alpha: 1.0
+  nn:
+    model: gru
+    hidden_size: 64
+    num_layers: 1
+    dropout: 0.1
+    lr: 0.001
+    epochs: 10
+    batch_size: 64
+
+streaming:
+  latencies_ms: [0, 20, 40, 60, 80]
+  update_ms: 20
+
+report:
+  out_dir: reports
